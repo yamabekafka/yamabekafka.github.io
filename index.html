@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山辺カフカ｜Yamabe Kafka</title>
+<meta name="description" content="VTuber・カードゲーマー・記事ライター・開発者の山辺カフカ。MTGアリーナのリミテッドを中心に、記事とアプリで「強く楽しく」を届けています。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yamabe Kafka">
+<meta property="og:title" content="山辺カフカ｜Yamabe Kafka">
+<meta property="og:description" content="VTuber・カードゲーマー・記事ライター・開発者。殴り算、大会実績、note・X・YouTube、お仕事のご依頼はこちら。">
+<meta property="og:url" content="https://yamabekafka.github.io/">
+<meta property="og:image" content="https://yamabekafka.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="山辺カフカ Yamabe Kafka MTGを、強く楽しく。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@yamabekafka">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#0b0e15;--night2:#141a26;--ink:#10131a;--sub:#5f6573;--line:#e4e6eb;--paper:#ffffff;--wash:#f4f5f7;--accent:#ff5a3c;--denim:#5b86d6}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.75 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.in{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.lt{font-family:"Inter Tight","Noto Sans JP",sans-serif}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s,color .3s;border-bottom:1px solid transparent;color:#fff}
+.hd .in{display:flex;justify-content:space-between;align-items:center;height:64px}
+.hd .mk{font:600 15px/1 "Inter Tight",sans-serif;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.hd .mk i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hd nav{display:flex;gap:4px}
+.hd nav a{font:500 14px/1 "Inter Tight",sans-serif;padding:10px 12px;border-radius:99px;opacity:.75;transition:opacity .2s,background .2s}
+.hd nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.hd.s{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line);color:var(--ink)}
+.hd.s nav a:hover{background:var(--wash)}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+/* hero */
+.hero{background:radial-gradient(60% 70% at 75% 55%,rgba(91,134,214,.35),transparent 70%),linear-gradient(180deg,var(--night),var(--night2));color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;min-height:min(820px,100svh);padding-top:96px}
+.copy{align-self:center;padding-bottom:40px}
+.eye{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.eye li{font:500 13px/1 "Inter Tight",sans-serif;color:#c9d2e3;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 12px}
+.hero h1{margin:28px 0 0;font:900 clamp(40px,6.4vw,76px)/1.08 "Noto Sans JP",sans-serif;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#a9c1ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.who{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.who b{font:700 24px/1.2 "Noto Sans JP",sans-serif}
+.who span{font:400 16px/1.2 "Inter Tight",sans-serif;color:#9aa6bd}
+.bio{margin:14px 0 0;color:#c9d2e3;font-size:16.5px;max-width:32em}
+.cue{display:inline-flex;align-items:center;gap:12px;margin-top:36px;font:500 14px/1 "Inter Tight",sans-serif;color:#c9d2e3}
+.cue span{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .25s,border-color .25s,transform .25s}
+.cue svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cue:hover span{background:#fff;border-color:#fff;color:var(--night);transform:translateY(3px)}
+.fig{position:relative;align-self:end;justify-self:center;width:min(100%,460px)}
+.fig img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent);will-change:transform}
+/* sections */
+.sec{padding-block:clamp(72px,10vw,120px)}
+.sec.w{background:var(--wash)}
+.hdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:end;margin-bottom:44px}
+.hdg p.k{margin:0 0 12px;font:600 13px/1 "Inter Tight",sans-serif;color:var(--accent);display:flex;align-items:center;gap:10px}
+.hdg p.k::before{content:"";width:24px;height:1px;background:currentColor}
+.hdg h2{margin:0;font:700 clamp(30px,4.2vw,46px)/1.15 "Noto Sans JP",sans-serif;letter-spacing:-.02em}
+.hdg p.d{margin:0;color:var(--sub);font-size:16.5px;max-width:34em}
+/* product */
+.prod{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;background:var(--night);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out}
+.prod::before{content:"";position:absolute;inset:auto -10% -55% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,90,60,.45),transparent 65%);pointer-events:none;transform:translate(var(--gx,0),var(--gy,0));transition:transform .3s}
+.prod h3{margin:0;line-height:0}
+.prod h3 img{display:block;width:min(100%,400px);height:auto;margin-left:-6px}
+.prod p{margin:22px 0 0;color:#c9d2e3;font-size:16.5px;max-width:28em;position:relative}
+.prod ul{list-style:none;margin:0;padding:0;align-self:center;display:grid;gap:12px;position:relative}
+.prod li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03);transition:border-color .25s,background .25s,transform .25s}
+.prod li:hover{border-color:rgba(255,90,60,.6);background:rgba(255,90,60,.08);transform:translateX(4px)}
+.prod li b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font:700 13px/1 "Inter Tight",sans-serif}
+.prod li span{font-size:15.5px;line-height:1.6}
+.go{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:32px;height:54px;padding:0 8px 0 26px;border-radius:99px;background:#fff;color:var(--night);font:700 15px/1 "Noto Sans JP",sans-serif;overflow:hidden;isolation:isolate}
+.go::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateX(-101%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.go:hover{color:#fff}
+.go:hover::before{transform:none}
+.go i{width:40px;height:40px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;transition:transform .35s}
+.go:hover i{transform:rotate(-45deg)}
+.go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+/* record */
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.m{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .3s,box-shadow .3s,border-color .3s;overflow:hidden}
+.m:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(16,19,26,.25);border-color:#d2d6de}
+.m::after{content:"";position:absolute;left:26px;right:26px;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s}
+.m:hover::after{transform:none}
+.m b{display:block;font:600 clamp(40px,5vw,56px)/1 "Inter Tight","Noto Sans JP",sans-serif;letter-spacing:-.03em}
+.m b small{font-size:.42em;font-weight:500;margin-left:4px;color:var(--sub)}
+.m span{display:block;margin-top:14px;font-weight:500}
+.m em{display:block;font-style:normal;color:var(--sub);font-size:14px;margin-top:2px}
+.m.big{grid-column:span 2;background:var(--night);color:#fff;border-color:var(--night)}
+.m.big b{font-size:clamp(56px,8vw,96px)}
+.m.big em,.m.big b small{color:#9aa6bd}
+/* media */
+.med{border-top:1px solid var(--ink)}
+.r{position:relative;display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px 8px;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate;transition:color .3s,padding .3s}
+.r::before{content:"";position:absolute;inset:0;background:var(--night);transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.r:hover{color:#fff;padding-left:20px}
+.r:hover::before{transform:none}
+.r h3{margin:0;font:600 clamp(24px,3vw,30px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.r p{margin:0;color:var(--sub);transition:color .3s}
+.r:hover p{color:#c9d2e3}
+.r i{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s,background .3s,border-color .3s}
+.r i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.r:hover i{background:var(--accent);border-color:var(--accent);transform:rotate(45deg)}
+/* latest */
+.lat{margin-top:clamp(56px,7vw,80px);display:grid;gap:clamp(40px,5vw,56px)}
+.lg h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 18px;font:600 15px/1 "Inter Tight","Noto Sans JP",sans-serif}
+.lg h3 span{display:flex;align-items:center;gap:10px}
+.lg h3 span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.lg h3 a{font-weight:500;color:var(--sub);font-size:14px;transition:color .2s}
+.lg h3 a:hover{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.c{display:block;border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.c:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(16,19,26,.3);border-color:#d2d6de}
+.c .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--wash)}
+.c img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.c:hover img{transform:scale(1.05)}
+.c .du{position:absolute;right:10px;bottom:10px;padding:4px 7px;border-radius:6px;background:rgba(11,14,21,.82);color:#fff;font:600 12px/1 "Inter Tight",sans-serif}
+.c .bd{padding:16px 18px 18px}
+.c time{display:block;font:500 13px/1 "Inter Tight",sans-serif;color:var(--sub);margin-bottom:8px}
+.c p{margin:0;font-weight:700;font-size:15.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* contact */
+.ct{background:radial-gradient(50% 80% at 85% 100%,rgba(255,90,60,.28),transparent 70%),var(--night);color:#fff}
+.ct .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px 48px;align-items:end}
+.ct p.k{margin:0 0 12px;font:600 13px/1 "Inter Tight",sans-serif;color:var(--accent);display:flex;align-items:center;gap:10px}
+.ct p.k::before{content:"";width:24px;height:1px;background:currentColor}
+.ct h2{margin:0;font:700 clamp(30px,4.2vw,46px)/1.15 "Noto Sans JP",sans-serif;letter-spacing:-.02em}
+.ct .d{margin:18px 0 0;color:#c9d2e3;font-size:16.5px;max-width:30em}
+.ct ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ct li{font-size:14px;color:#c9d2e3;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:7px 14px}
+.ct .act{justify-self:end;text-align:right}
+.ct .go{margin-top:0}
+.ct .act small{display:block;margin-top:12px;color:#9aa6bd;font-size:13.5px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* language */
+.hd .rt{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;align-items:center;height:32px;padding:3px;border-radius:99px;border:1px solid currentColor;border-color:rgba(255,255,255,.3);background:none;color:inherit;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.04em;cursor:pointer;transition:border-color .3s}
+.hd.s .lang{border-color:var(--line)}
+.lang span{display:grid;place-items:center;height:100%;padding:0 9px;border-radius:99px;opacity:.6;transition:background .25s,color .25s,opacity .25s}
+.lang:hover span{opacity:.85}
+html[lang=ja] .lang [data-l=ja],html[lang=en] .lang [data-l=en]{background:var(--accent);color:#fff;opacity:1}
+html[lang=en] body{font-family:"Inter Tight","Noto Sans JP",system-ui,sans-serif}
+html[lang=en] .hero h1{font-family:"Inter Tight",sans-serif;font-weight:700;letter-spacing:-.035em}
+html[lang=en] .hdg h2,html[lang=en] .ct h2,html[lang=en] .who b{font-family:"Inter Tight",sans-serif;font-weight:700;letter-spacing:-.025em}
+html[lang=en] .go{font-family:"Inter Tight",sans-serif}
+/* footer */
+footer{background:var(--night);color:#9aa6bd;font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:36px}
+footer a{color:#fff;border-bottom:1px solid rgba(255,255,255,.25);transition:border-color .2s}
+footer a:hover{border-color:var(--accent)}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.on{opacity:1;transform:none}
+@media(max-width:880px){
+ .hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:84px;gap:0}
+ .fig{order:-1;width:min(82%,380px)}
+ .copy{padding:8px 0 56px}
+ .hero h1{margin-top:22px}
+ .hdg{grid-template-columns:minmax(0,1fr)}
+ .prod{grid-template-columns:minmax(0,1fr)}
+ .rec{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+ .r p{grid-column:1;grid-row:2}
+ .r i{grid-row:1/span 2;grid-column:2}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards .c:nth-child(3){display:none}
+ .ct .in{grid-template-columns:minmax(0,1fr)}
+ .ct .act{justify-self:start;text-align:left}
+}
+@media(max-width:520px){
+ .hd nav a{padding:10px 8px;font-size:13px}
+ .rec{grid-template-columns:minmax(0,1fr)}
+ .m.big{grid-column:auto}
+ .go{width:100%;justify-content:space-between}
+ .hd .mk{font-size:0;gap:0}
+ .hd nav{gap:0}
+ .hd .rt{gap:4px}
+ .lang{height:30px}
+ .lang span{padding:0 7px}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .cards .c:nth-child(3){display:block}
+ .c{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center}
+ .c .th{height:100%;aspect-ratio:auto;min-height:84px}
+ .c .du{right:6px;bottom:6px;font-size:11px}
+ .c .bd{padding:12px 14px}
+ .c p{font-size:14.5px;-webkit-line-clamp:3}
+ .ct .act{width:100%}
+}
+@media(max-width:400px){
+ .hd nav a{padding:10px 6px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .js .rv{opacity:1;transform:none;transition:none}
+ *,*::before,*::after{transition:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="in">
+    <a class="mk" href="#top"><i></i>Yamabe Kafka</a>
+    <div class="rt"><nav aria-label="ページ内" data-aria-en="On this page"><a href="#product">Product</a><a href="#record">Record</a><a href="#media">Media</a><a href="#contact">Contact</a></nav><button class="lang" id="lang" type="button" aria-label="Switch to English" data-aria-en="日本語に切り替え"><span data-l="ja">JA</span><span data-l="en">EN</span></button></div>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="in">
+    <div class="copy">
+      <ul class="eye rv"><li>VTuber</li><li>Card Gamer</li><li>Writer</li><li>Developer</li></ul>
+      <h1 class="rv" style="--d:.08s" data-en="Play Magic.<br><em>Win, and have fun.</em>">MTGを、<br><em>強く楽しく。</em></h1>
+      <div class="who rv" style="--d:.16s"><b data-en="Kafka Yamabe">山辺カフカ</b><span data-en="山辺カフカ">Yamabe Kafka</span></div>
+      <p class="bio rv" style="--d:.22s" data-en="Based in MTG Arena Limited, I turn winning ideas into articles and practice into apps.">MTGアリーナのリミテッドを主戦場に、勝つための考え方を記事に、練習の場をアプリにしています。</p>
+      <a class="cue rv" style="--d:.3s" href="#product"><span><svg viewBox="0 0 16 16"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span><b data-en="See my work" style="font-weight:inherit">活動を見る</b></a>
+    </div>
+    <div class="fig"><img id="fig" src="kafka-up.webp" alt="赤いショートヘアに水色のブラウス姿で、腕時計に目をやる山辺カフカ" data-alt-en="Kafka Yamabe, with short red hair and a light-blue blouse, glancing at a wristwatch" width="582" height="826"></div>
+  </div>
+</section>
+
+<main>
+  <section class="sec" id="product">
+    <div class="in">
+      <div class="hdg">
+        <div class="rv"><p class="k">Product</p><h2 data-en="Winning lines,<br>made practicable.">勝ち筋を、<br>練習できる形に。</h2></div>
+        <p class="d rv" style="--d:.1s" data-en="Combat decisions win and lose Magic games. Now you can drill them as quizzes, as often as you like.">MTGで勝ち負けを分けるコンバットの判断を、クイズで何度でも練習できるようにしました。</p>
+      </div>
+      <div class="prod rv" id="prod">
+        <div>
+          <h3><img src="beatmath-logo.svg" alt="殴り算 BeatMath MTG COMBAT QUIZ" width="672" height="265"></h3>
+          <p data-en="A web app with endless MTG combat quizzes. Play it right in your browser.">MTGのコンバットを、無限にクイズで練習できるWebアプリ。ブラウザから遊べます。</p>
+          <a class="go" href="https://beatmath-app.github.io/"><span data-en="Try it">あそんでみる</span><i><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+        </div>
+        <ul>
+          <li><b>1</b><span data-en="Combat decisions, as quick quizzes">コンバットの判断を、クイズ形式で</span></li>
+          <li><b>2</b><span data-en="Endless puzzles to drill again and again">問題は無限。くり返し練習できる</span></li>
+          <li><b>3</b><span data-en="For new players and grinders alike">初心者の方にも、腕を磨きたい方にも</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec w" id="record">
+    <div class="in">
+      <div class="hdg">
+        <div class="rv"><p class="k">Track record</p><h2 data-en="Results speak.">結果で語る。</h2></div>
+        <p class="d rv" style="--d:.1s" data-en="Consistent results in MTG Arena prize events and qualifiers.">MTGアリーナの賞金大会と予選を中心に、継続して結果を残してきました。</p>
+      </div>
+      <div class="rec">
+        <div class="m big rv"><b><span data-n="14000" data-p="$" data-c="1">$14,000</span></b><span data-en="MTG Arena Open winnings">MTGArenaOpen 獲得賞金</span><em data-en="8 cash finishes">インマネ 8回</em></div>
+        <div class="m rv" style="--d:.08s"><b><span data-n="9">9</span><small data-en="×">回</small></b><span data-en="Day 2 finishes in Arena Qualifiers">Arena予選 Day2進出</span></div>
+        <a class="m rv" href="https://www.youtube.com/watch?v=HhqB069HDA0" target="_blank" rel="noopener"><b>Top<span data-n="16">16</span></b><span data-en="Japan Open 2024">JapanOpen2024</span><em data-en="Watch the stream →">配信アーカイブを見る →</em></a>
+        <a class="m rv" style="--d:.08s" href="https://www.youtube.com/watch?v=lU8HgSY90tM" target="_blank" rel="noopener"><b data-en="1st">優勝</b><span data-en="S-Trad Arena #2">第2回 S-Trad Arena</span><em data-en="Watch the stream →">配信アーカイブを見る →</em></a>
+        <a class="m rv" style="--d:.16s" href="https://www.amazon.co.jp/%E4%B8%80%E8%88%ACTCG%E7%90%86%E8%AB%96-%E3%82%AB%E3%83%BC%E3%83%89%E3%82%B2%E3%83%BC%E3%83%9E%E3%83%BC%E3%81%AE%E5%9F%BA%E7%A4%8E%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B-Colosseum-%E6%9B%B3%E5%B1%B1-%E3%81%BE%E3%81%A4%E3%82%8A%E3%81%8B-ebook/dp/B0DGTTJNX6#averageCustomerReviewsAnchor" target="_blank" rel="noopener"><b data-en="Book">執筆</b><span data-en="Contributor to #一般TCG理論 (General TCG Theory)">#一般TCG理論 公式本</span><em data-en="View on Amazon →">Amazonで見る →</em></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="media">
+    <div class="in">
+      <div class="hdg">
+        <div class="rv"><p class="k">Media</p><h2 data-en="Where to find me.">発信の場所。</h2></div>
+        <p class="d rv" style="--d:.1s" data-en="Articles, daily posts and videos. Start wherever you like.">記事、日々の発信、動画。気になるところからどうぞ。</p>
+      </div>
+      <div class="med">
+        <a class="r rv" href="https://note.com/yamabekafka"><h3>note</h3><p data-en="How to play TCGs to win and have fun, new-set analysis and #一般TCG理論 (in Japanese)">強く楽しくTCGを遊ぶコツ。新セットの考察と #一般TCG理論</p><i><svg viewBox="0 0 16 16"><path d="M3 13 13 3M5.5 3H13v7.5"/></svg></i></a>
+        <a class="r rv" href="https://x.com/yamabekafka"><h3>X</h3><p data-en="@yamabekafka  Morning greetings and MTG talk">@yamabekafka　おはカフカと、MTGのこと</p><i><svg viewBox="0 0 16 16"><path d="M3 13 13 3M5.5 3H13v7.5"/></svg></i></a>
+        <a class="r rv" href="https://youtube.com/@yamabekafka"><h3>YouTube</h3><p data-en="MTG Arena Limited videos and streams">MTGアリーナ・リミテッドの動画</p><i><svg viewBox="0 0 16 16"><path d="M3 13 13 3M5.5 3H13v7.5"/></svg></i></a>
+      </div>
+      <div class="lat">
+        <div class="lg">
+          <h3 class="rv"><span data-en="Latest articles (Japanese)">最新の記事</span><a href="https://note.com/yamabekafka" target="_blank" rel="noopener" data-en="See all on note →">noteで全部見る →</a></h3>
+          <div class="cards">
+          <a class="c rv" href="https://note.com/yamabekafka/n/n84bc5fbdd967" target="_blank" rel="noopener"><div class="th"><img src="note-1.webp" alt="" width="640" height="335" loading="lazy"></div><div class="bd"><time datetime="2026-12-04">2026.12.04</time><p>【MTG】殴り算アプリを作ったら、思ったより遊んでもらえた話</p></div></a>
+          <a class="c rv" style="--d:.12s" href="https://note.com/yamabekafka/n/n5ef4a83d8f00" target="_blank" rel="noopener"><div class="th"><img src="note-2.webp" alt="" width="640" height="335" loading="lazy"></div><div class="bd"><time datetime="2026-11-09">2026.11.09</time><p>【MTG】リアリティ・フラクチャー 禊のお時間</p></div></a>
+          <a class="c rv" style="--d:.18s" href="https://note.com/yamabekafka/n/n09372ece8215" target="_blank" rel="noopener"><div class="th"><img src="note-3.webp" alt="" width="640" height="335" loading="lazy"></div><div class="bd"><time datetime="2026-10-30">2026.10.30</time><p>【MTG】白1/2/1と向き合う</p></div></a>
+          </div>
+        </div>
+        <div class="lg">
+          <h3 class="rv"><span data-en="Most watched">よく見られている動画</span><a href="https://youtube.com/@yamabekafka" target="_blank" rel="noopener" data-en="See all on YouTube →">YouTubeで全部見る →</a></h3>
+          <div class="cards">
+          <a class="c rv" href="https://www.youtube.com/watch?v=amnL3M-Y3Lw" target="_blank" rel="noopener"><div class="th"><img src="ytp-4.webp" alt="" width="640" height="360" loading="lazy"><span class="du">6:07:05</span></div><div class="bd"><p data-en="Japan Open 2024 LIVE">【MTG】ジャパンオープン 2024 LIVE</p></div></a>
+          <a class="c rv" style="--d:.12s" href="https://www.youtube.com/watch?v=ZY7392gccxw" target="_blank" rel="noopener"><div class="th"><img src="ytp-1.webp" alt="" width="640" height="360" loading="lazy"><span class="du">4:47</span></div><div class="bd"><p data-en="Foundations Quick Draft Strategy">ファウンデーションズ クイックドラフト攻略法</p></div></a>
+          <a class="c rv" style="--d:.18s" href="https://www.youtube.com/watch?v=5GxmSTeWtP0" target="_blank" rel="noopener"><div class="th"><img src="ytp-5.webp" alt="" width="640" height="360" loading="lazy"><span class="du">36:34</span></div><div class="bd"><p data-en="Decathlon Qualifier Strategy (MTG Arena)">【MTGアリーナ】十種競技：デカスロン 予選攻略法</p></div></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ct" id="contact">
+    <div class="in">
+      <div class="rv">
+        <p class="k">Contact</p>
+        <h2 data-en="For work inquiries,<br>DM me on X.">お仕事のご依頼は、<br>XのDMへ。</h2>
+        <p class="d" data-en="Happy to talk about article writing, coaching, AI app development and more.">記事の執筆やコーチング、AIアプリの開発など、お気軽にご相談ください。</p>
+        <ul><li data-en="Article writing">記事執筆</li><li data-en="Coaching">コーチング</li><li data-en="AI app development">AIアプリ開発</li></ul>
+      </div>
+      <div class="act rv" style="--d:.1s">
+        <a class="go" href="https://x.com/yamabekafka" target="_blank" rel="noopener"><span data-en="DM on X">XでDMを送る</span><i><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+        <small data-en="Send it from the @yamabekafka profile">@yamabekafka のプロフィールから送れます</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span data-en="Character design: <a href=&quot;https://x.com/m_sena3&quot;>@m_sena3</a>  <a href=&quot;https://x.com/RobertWest_mtg&quot;>@RobertWest_mtg</a>  /  Fan art #かふあーと">ママ　<a href="https://x.com/m_sena3">@m_sena3</a>　<a href="https://x.com/RobertWest_mtg">@RobertWest_mtg</a>　／　ファンアート #かふあーと</span>
+    <span class="lt">Yamabe Kafka</span>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement, langBtn = document.getElementById('lang');
+  const T = document.querySelectorAll('[data-en]'), A = document.querySelectorAll('[data-alt-en]'), L = document.querySelectorAll('[data-aria-en]');
+  const titles = {ja: document.title, en: 'Kafka Yamabe | VTuber, card gamer, writer, developer'};
+  const setLang = l => {
+    root.lang = l;
+    T.forEach(el => { if (el.dataset.ja === undefined) el.dataset.ja = el.innerHTML; el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.ja; });
+    A.forEach(el => { if (el.dataset.altJa === undefined) el.dataset.altJa = el.alt; el.alt = l === 'en' ? el.dataset.altEn : el.dataset.altJa; });
+    L.forEach(el => { const a = el.getAttribute('aria-label'); if (el.dataset.ariaJa === undefined) el.dataset.ariaJa = a; el.setAttribute('aria-label', l === 'en' ? el.dataset.ariaEn : el.dataset.ariaJa); });
+    document.title = titles[l];
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  let start = 'ja';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    const saved = localStorage.getItem('lang');
+    if (q === 'en' || q === 'ja') start = q;
+    else if (saved === 'en' || saved === 'ja') start = saved;
+    else if (!/^ja\b/i.test(navigator.language || 'ja')) start = 'en';
+  } catch (e) {}
+  if (start === 'en') setLang('en');
+  langBtn.addEventListener('click', () => setLang(root.lang === 'en' ? 'ja' : 'en'));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hd = document.getElementById('hd'), bar = document.getElementById('bar'), fig = document.getElementById('fig');
+  const hero = document.getElementById('top');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    hd.classList.toggle('s', y > hero.offsetHeight - 70);
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    if (!reduce && y < hero.offsetHeight) fig.style.transform = 'translateY(' + (y * 0.12).toFixed(1) + 'px)';
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  const fmt = (n, el) => (el.dataset.p || '') + (el.dataset.c ? n.toLocaleString('en-US') : String(n));
+  const count = el => {
+    const end = +el.dataset.n, t0 = performance.now(), dur = 1200;
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(end * e), el);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('on');
+        e.target.querySelectorAll('[data-n]').forEach(count);
+        io.unobserve(e.target);
+      }
+    }, {threshold: 0.15, rootMargin: '0px 0px -6% 0px'});
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('on'));
+  }
+
+  const prod = document.getElementById('prod');
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    prod.addEventListener('mousemove', ev => {
+      const r = prod.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      prod.style.transform = 'perspective(1200px) rotateX(' + (-y * 3).toFixed(2) + 'deg) rotateY(' + (x * 4).toFixed(2) + 'deg)';
+      prod.style.setProperty('--gx', (x * 60).toFixed(0) + 'px');
+      prod.style.setProperty('--gy', (y * 60).toFixed(0) + 'px');
+    });
+    prod.addEventListener('mouseleave', () => { prod.style.transform = ''; prod.style.setProperty('--gx', '0px'); prod.style.setProperty('--gy', '0px'); });
+  }
+}
+</script>
+</body>
+</html>
